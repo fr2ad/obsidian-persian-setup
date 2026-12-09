@@ -1,0 +1,60 @@
+/* Use the locally installed typeface for note text. */
+body {
+  --font-text-theme: Vazirmatn;
+}
+
+/* Live Preview and Source mode use Obsidian's direction for each editor line. */
+.markdown-source-view .cm-line:not(.HyperMD-codeblock) {
+  text-align: start;
+}
+
+/* Reading view paragraphs use the first strong character in each text block.
+   Keep direction attributes supplied explicitly in the note. */
+.markdown-rendered :is(p, h1, h2, h3, h4, h5, h6, li, dt, dd, blockquote, th, td, .callout-title-inner):not([dir="ltr"], [dir="rtl"]),
+.markdown-source-view .cm-table-widget :is(th, td):not([dir="ltr"], [dir="rtl"]),
+.inline-title:not([dir="ltr"], [dir="rtl"]) {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+/* Treat fenced code as LTR in both views, independent of the surrounding prose. */
+.markdown-source-view .cm-line.HyperMD-codeblock,
+.markdown-rendered pre {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+.mermaid,
+.mermaid svg {
+display: block;
+margin-left: auto;
+margin-right: auto;
+}
+
+/* ==================== CheckList ==================== */
+
+.cm-content .task-list-item-checkbox {
+vertical-align: middle;
+margin-top: 0;
+margin-bottom: 0;
+align-self: center;
+}
+
+/* ====================Remove Strike ==================== */
+
+.cm-content .HyperMD-task-line[data-task="x"] span:not(.cm-formatting),
+.markdown-source-view .callout .task-list-item.is-checked {
+text-decoration: none !important;
+opacity: 0.7;
+}
+.markdown-source-view .callout .task-list-item.is-checked .task-list-item-checkbox {
+opacity: 1;
+}
+
+/* ====================link color ==================== */
+a.internal-link,
+.cm-hmd-internal-link,
+.cm-hmd-internal-link .cm-underline {
+color: #c084fc !important;
+}
