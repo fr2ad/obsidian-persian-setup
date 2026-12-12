@@ -1,0 +1,5 @@
+/* Muted bold text and level-three headings for the Things light theme. */
+body.theme-light {
+  --strong-color: #79556b;
+  --h3-color: #425e76;
+}
